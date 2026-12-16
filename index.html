@@ -8,9 +8,10 @@
 <meta property="og:title" content="Ragadhitya Janatantra Koeshutama · Mobile Engineer">
 <meta property="og:description" content="Android Mobile Engineer (Kotlin, Jetpack Compose). Production app with 100K+ downloads on Google Play.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#05060f">
 <link rel="icon" href="portfolio_assets/wave.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
   // Runs before first paint: flags JS as available so .reveal elements start hidden without a visible flash.
   document.documentElement.classList.add('js');
@@ -18,50 +19,134 @@
 <style>
   /* Web version of the portfolio (GitHub Pages). The PDF source lives in ../Portofolio_Ragadhitya_Janatantra_Koeshutama.html;
      this copy drops the fixed 1440px width / tall @page print sizing and adds breakpoints so it reads on phones. */
+  /* Visual direction: dark green-black base + teal→emerald gradient accent (ties to Android green and the
+     security-app subject). The accent lives in --grad and is the only "loud" color, so everything else stays
+     neutral to keep the screenshots the focus. To re-theme, change --c1/--c2/--c3 and the matching rgba() values. */
   :root {
-    --bg: #030712; --footer: #111827; --card: #1f2937; --panel: #374151;
-    --pill: #374151; --text: #f9fafb; --muted: #d1d5db; --soft: #9ca3af;
+    --bg: #04110f; --surface: #081a17; --card: #0b1a18; --panel: #112622; --line: #1c3631;
+    --pill: #112622; --text: #f2fbf8; --muted: #c2d6d0; --soft: #86a39b;
+    --c1: #2dd4bf; --c2: #10b981; --c3: #84cc16;
+    --grad: linear-gradient(120deg, var(--c1), var(--c2));
+    --grad-text: linear-gradient(100deg, #5eead4 0%, #34d399 55%, #a3e635 100%);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   html, body { background: var(--bg); }
-  body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--muted); }
+  body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--muted); overflow-x: hidden; }
   /* Centered max-width container instead of a hard body width, so wide screens get margins and small screens don't scroll sideways. */
-  main { max-width: 1440px; margin: 0 auto; }
+  /* 1440px (was 1280px): on ~1850px screens the narrower column left ~290px of empty gutter per side. */
+  main { max-width: 1440px; margin: 0 auto; position: relative; }
   a { color: inherit; }
-  section { padding: 96px 112px; border-bottom: 1px solid var(--card); }
+  section { padding: 96px 56px; scroll-margin-top: 72px; }
+
+  /* Ambient glows. Fixed + pointer-events:none so they sit behind everything and never catch clicks;
+     done with blurred radial gradients rather than an image to keep the page asset-free. */
+  .glow { position: fixed; z-index: -1; width: 640px; height: 640px; border-radius: 50%; filter: blur(120px); opacity: .28; pointer-events: none; }
+  .glow.a { background: var(--c1); top: -220px; left: -220px; }
+  .glow.b { background: var(--c2); top: 35%; right: -280px; opacity: .2; }
+  .glow.c { background: var(--c3); bottom: -260px; left: -260px; opacity: .12; }
+  /* Dot grid across the whole viewport, masked so it's faint behind the centered content and strongest in the
+     side gutters — that's what fills the empty left/right space on wide screens without competing with the text. */
+  .grid-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(rgba(94,234,212,.16) 1px, transparent 1px); background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 55% 70% at 50% 50%, transparent 35%, #000 100%);
+    mask-image: radial-gradient(ellipse 55% 70% at 50% 50%, transparent 35%, #000 100%); }
+
+  /* Full-bleed skill marquee: breaks out of <main>'s max-width (100vw + negative margin) so one element spans
+     edge to edge. Content is duplicated once and shifted -50% for a seamless loop. */
+  .marquee { width: 100vw; margin: 72px 0 0 calc(50% - 50vw); overflow: hidden; padding: 18px 0;
+    border-block: 1px solid var(--line); background: rgba(8,26,23,.6);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee .track { display: flex; width: max-content; gap: 48px; animation: marquee 40s linear infinite; }
+  .marquee span { font-size: 22px; font-weight: 700; color: var(--soft); white-space: nowrap; display: inline-flex; align-items: center; gap: 48px; }
+  .marquee span::after { content: "✦"; color: var(--c1); font-size: 14px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .grad-text { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(4,17,15,.65); border-bottom: 1px solid rgba(255,255,255,.06); }
+  nav .in { max-width: 1440px; margin: 0 auto; padding: 16px 56px; display: flex; align-items: center; justify-content: space-between; }
+  nav .logo { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; letter-spacing: -.3px; }
+  nav .links { display: flex; gap: 28px; font-size: 14px; }
+  nav .links a { text-decoration: none; color: var(--soft); transition: color .2s; }
+  nav .links a:hover { color: var(--text); }
+
+  /* Buttons */
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .btn.primary { background: var(--grad); color: #fff; box-shadow: 0 8px 24px rgba(16,185,129,.35); }
+  .btn.ghost { color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary:hover { box-shadow: 0 12px 32px rgba(16,185,129,.5); }
+  .btn.ghost:hover { background: rgba(255,255,255,.08); }
 
   /* Hero */
-  .hero { display: flex; justify-content: space-between; gap: 64px; padding-top: 96px; padding-bottom: 120px; }
-  .hero h1 { font-size: 60px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 12px; letter-spacing: -1px; flex-wrap: wrap; }
-  .hero h1 img { width: 60px; height: 60px; }
-  .hero .intro { font-size: 16px; line-height: 24px; max-width: 760px; margin-top: 16px; }
+  .hero { display: flex; justify-content: space-between; align-items: center; gap: 64px; padding-top: 88px; padding-bottom: 72px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted);
+    padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+  .hero h1 { font-size: 64px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 14px; letter-spacing: -2px; line-height: 1.05; margin-top: 20px; flex-wrap: wrap; }
+  .hero h1 img { width: 58px; height: 58px; }
+  .hero .role-line { font-size: 22px; font-weight: 600; margin-top: 12px; letter-spacing: -.3px; }
+  .hero .intro { font-size: 16px; line-height: 26px; max-width: 640px; margin-top: 18px; }
   .hero .intro b { color: var(--text); font-weight: 600; }
-  .contact { margin-top: 48px; display: grid; gap: 8px; font-size: 16px; }
-  .contact div { display: flex; align-items: center; gap: 12px; overflow-wrap: anywhere; }
-  .contact svg { width: 20px; height: 20px; stroke: var(--soft); fill: none; stroke-width: 1.8; flex-shrink: 0; }
-  .contact a { color: var(--muted); text-decoration: none; }
-  .contact a:hover { color: var(--text); text-decoration: underline; }
-  .photo { position: relative; width: 280px; height: 320px; margin-right: 48px; flex-shrink: 0; }
-  .photo::after { content: ""; position: absolute; left: 40px; top: 40px; width: 280px; height: 320px; background: var(--panel); }
-  .photo img { position: relative; z-index: 1; width: 280px; height: 320px; object-fit: cover; object-position: top; border: 8px solid var(--bg); }
+  .hero .loc { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; color: var(--soft); }
+  .hero .loc svg { width: 16px; height: 16px; stroke: var(--soft); fill: none; stroke-width: 1.8; }
+  /* Photo inside a rotating-free gradient ring: a padded gradient box with the image on top reads as a border
+     without needing border-image (which doesn't respect border-radius). */
+  .photo { flex-shrink: 0; width: 340px; height: 390px; padding: 3px; border-radius: 28px; background: var(--grad); position: relative; box-shadow: 0 30px 80px rgba(16,185,129,.3); }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 25px; background: var(--surface); }
+  /* Wrapper gives the floating chips room to hang outside the photo frame, filling the hero's right side. */
+  .photo-wrap { position: relative; flex-shrink: 0; margin-right: 40px; }
+  .chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px;
+    background: rgba(8,26,23,.85); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.45); font-size: 13px; color: var(--muted); white-space: nowrap; animation: float 5s ease-in-out infinite; }
+  .chip img { width: 26px; height: 26px; object-fit: contain; }
+  .chip b { display: block; color: var(--text); font-size: 15px; }
+  .chip.k { top: 36px; left: -70px; }
+  .chip.d { bottom: 48px; left: -96px; animation-delay: -1.6s; }
+  .chip.j { top: 150px; right: -64px; animation-delay: -3.2s; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 56px; }
+  .stat { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+  .stat .n { font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+  .stat .l { font-size: 14px; color: var(--soft); margin-top: 4px; }
 
   /* Section headers */
-  .head { text-align: center; margin-bottom: 64px; }
-  .badge { display: inline-block; background: var(--panel); color: var(--muted); font-size: 14px; font-weight: 500; padding: 4px 20px; border-radius: 12px; }
-  .head p { font-size: 20px; margin-top: 16px; }
+  .head { text-align: center; margin-bottom: 56px; }
+  .badge { display: inline-block; color: var(--text); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px;
+    border: 1px solid rgba(45,212,191,.45); background: rgba(45,212,191,.12); }
+  .head h2 { font-size: 40px; font-weight: 800; color: var(--text); letter-spacing: -1px; margin-top: 16px; }
+  .head p { font-size: 18px; margin-top: 10px; color: var(--soft); }
 
   /* Skills */
-  .icons { display: grid; grid-template-columns: repeat(9, 1fr); gap: 24px; text-align: center; }
-  .icons img { width: 64px; height: 64px; object-fit: contain; }
-  .icons span { display: block; font-size: 18px; margin-top: 8px; line-height: 24px; }
-  .stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 56px; }
+  .icons { display: grid; grid-template-columns: repeat(9, 1fr); gap: 16px; text-align: center; }
+  .icons > div { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 18px; padding: 20px 8px 16px; }
+  /* The icon PNGs have a near-black background baked in (it matched the old #030712 page). mix-blend-mode:lighten
+     lets the tile color show through those dark pixels instead of re-exporting every asset. */
+  .icons img, .chip img { mix-blend-mode: lighten; }
+  .icons img { width: 52px; height: 52px; object-fit: contain; }
+  .icons span { display: block; font-size: 14px; margin-top: 10px; line-height: 20px; color: var(--muted); }
+  .stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px; }
 
   /* Pills (shared by stack row and cards) */
-  .pill { background: var(--pill); color: var(--muted); font-size: 14px; padding: 4px 20px; border-radius: 12px; }
+  .pill { background: var(--pill); color: var(--muted); font-size: 13px; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--line); }
 
   /* Work cards */
-  .cards { display: grid; gap: 48px; padding: 0 8px; }
-  .card { display: grid; grid-template-columns: 1fr 1fr; border-radius: 12px; overflow: hidden; background: var(--card); min-height: 530px; }
+  .cards { display: grid; gap: 40px; }
+  .card { display: grid; grid-template-columns: 1fr 1fr; border-radius: 24px; overflow: hidden; background: var(--card); min-height: 500px; position: relative; border: 1px solid var(--line); }
+  /* Gradient border on hover: a masked pseudo-element (content-box XOR border-box) draws a 1px gradient ring that
+     follows border-radius; animating its opacity is cheaper than swapping backgrounds on the card itself. */
+  .card::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: var(--grad); z-index: 3; pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0; transition: opacity .3s ease; }
+  .card.featured::before { opacity: .9; }
   /* min-width:0 stops grid items growing to the images' intrinsic width (that made the screenshots overflow onto the text). */
   .card .media { background: var(--panel); display: flex; align-items: center; justify-content: center; min-width: 0; position: relative; }
   /* Absolute fill: a grid row's stretched height isn't "definite" for height:100%, so the mockup left gaps in the panel. */
@@ -69,26 +154,33 @@
   .card .body { min-width: 0; }
   .card.reverse .media { order: 2; }
   .card .body { padding: 48px; display: flex; flex-direction: column; justify-content: center; }
-  .card h3 { font-size: 20px; font-weight: 600; color: var(--text); line-height: 28px; }
+  .card .kicker { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .card h3 { font-size: 24px; font-weight: 700; color: var(--text); line-height: 32px; margin-top: 8px; letter-spacing: -.4px; }
   .card .role { font-size: 14px; color: var(--soft); margin-top: 6px; }
-  .card p { font-size: 16px; line-height: 24px; margin-top: 20px; }
-  .card ul { font-size: 16px; line-height: 24px; margin: 12px 0 0 20px; }
+  .card p { font-size: 16px; line-height: 25px; margin-top: 18px; }
+  .card ul { font-size: 15px; line-height: 24px; margin: 12px 0 0 20px; }
   .card li { margin-bottom: 4px; }
+  .card li::marker { color: var(--c1); }
   .card .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-  .card .link { margin-top: 24px; font-size: 14px; color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; }
-  .card .link:hover { color: var(--text); text-decoration: underline; }
-  .card .link svg { width: 18px; height: 18px; stroke: var(--soft); fill: none; stroke-width: 1.8; }
-  .card.featured { outline: 1px solid #4b5563; }
+  .card .link { margin-top: 26px; align-self: flex-start; }
+  .card.featured .media { background: radial-gradient(circle at 50% 40%, rgba(45,212,191,.35), transparent 70%), var(--panel); }
   .shots { display: flex; gap: 16px; padding: 40px 32px; }
   .card .media.shots > img { position: static; flex: 1 1 0; min-width: 0; width: auto; height: auto; max-height: 520px; object-fit: contain; border-radius: 14px; box-shadow: 0 12px 28px rgba(0,0,0,.45); }
-  .metric { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--text); background: #14532d; padding: 4px 14px; border-radius: 12px; }
+  .metric { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; font-weight: 600; color: #bbf7d0; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.35); padding: 4px 12px; border-radius: 999px; }
 
-  /* Footer */
-  footer { background: var(--bg); text-align: center; padding: 120px 112px 120px; border-bottom: 64px solid var(--footer); }
-  footer p { font-size: 20px; line-height: 28px; max-width: 600px; margin: 0 auto 48px; }
-  footer .big { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 36px; font-weight: 600; color: var(--text); margin-top: 12px; letter-spacing: -0.5px; text-decoration: none; overflow-wrap: anywhere; }
-  footer a.big:hover { text-decoration: underline; }
-  footer svg { width: 32px; height: 32px; stroke: var(--muted); fill: none; stroke-width: 1.6; flex-shrink: 0; }
+  /* Footer. Sits outside <main> so its background spans the full viewport width; inside the max-width
+     container the old bottom band stopped at 1440px and showed as a floating box on wider screens. */
+  footer { padding: 40px 56px 0; }
+  /* 1328px = 1440px container minus its 56px side padding, so the CTA lines up with the cards above. */
+  .cta { max-width: 1328px; margin: 0 auto; text-align: center; border-radius: 32px; padding: 72px 40px; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at top, rgba(45,212,191,.35), transparent 60%), radial-gradient(ellipse at bottom right, rgba(16,185,129,.3), transparent 55%), var(--surface);
+    border: 1px solid var(--line); }
+  .cta h2 { font-size: 44px; font-weight: 800; color: var(--text); letter-spacing: -1.2px; line-height: 1.1; }
+  .cta p { font-size: 18px; line-height: 28px; max-width: 560px; margin: 16px auto 0; }
+  .cta .btns { justify-content: center; }
+  .bottom { max-width: 1328px; margin: 0 auto; padding: 32px 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+  .bottom a { text-decoration: none; }
+  .bottom a:hover { color: var(--text); }
 
   /* ---------- Animations ---------- */
   /* Scroll reveal. Gated on html.js (set by the inline script) so content stays visible if JS is off or fails —
@@ -108,27 +200,37 @@
   @media (hover: hover) {
     .card { transition: translate .3s ease, box-shadow .3s ease; }
     .js .card.reveal { transition: opacity .7s ease-out, transform .7s ease-out, translate .3s ease, box-shadow .3s ease; }
-    .card:hover { translate: 0 -6px; box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+    .card:hover { translate: 0 -6px; box-shadow: 0 24px 60px rgba(6,78,59,.35); }
+    .card:hover::before { opacity: 1; }
+    .icons > div { transition: border-color .25s ease, background .25s ease; }
+    .icons > div:hover { border-color: rgba(45,212,191,.6); background: rgba(45,212,191,.08); }
     .icons img { transition: transform .25s ease; }
     .icons div:hover img { transform: scale(1.15) translateY(-4px); }
   }
 
   /* Respect the OS "reduce motion" setting: show everything immediately, no movement. */
   @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
-    .card .media.shots > img { animation: none; }
-    .card, .js .card.reveal, .icons img { transition: none; }
+    .card .media.shots > img, .chip, .marquee .track { animation: none; }
+    .card, .js .card.reveal, .icons img, .btn { transition: none; }
     .card:hover { translate: none; }
-    .icons div:hover img { transform: none; }
+    .icons div:hover img, .btn:hover { transform: none; }
   }
 
   /* Tablet: stack cards, shrink the skill grid. */
   @media (max-width: 1024px) {
-    section { padding: 72px 40px; }
-    footer { padding: 96px 40px; }
+    section { padding: 72px 32px; }
+    nav .in { padding: 14px 32px; }
+    .stats { padding: 0 32px; }
+    footer { padding: 24px 32px 0; }
     .hero { gap: 40px; }
-    .photo { margin-right: 40px; }
-    .icons { grid-template-columns: repeat(5, 1fr); row-gap: 32px; }
+    .photo { width: 240px; height: 280px; }
+    .photo-wrap { margin-right: 56px; }
+    .chip { font-size: 12px; padding: 8px 10px; }
+    .chip b { font-size: 13px; }
+    .chip.j { top: 110px; }
+    .icons { grid-template-columns: repeat(5, 1fr); }
     .card, .card.reverse { grid-template-columns: 1fr; min-height: 0; }
     /* Cards stack media-on-top for both normal and reversed cards, so the order flip is undone. */
     .card.reverse .media { order: 0; }
@@ -140,54 +242,101 @@
   /* Phone: hero goes vertical, type scales down. */
   @media (max-width: 640px) {
     section { padding: 56px 16px; }
-    footer { padding: 72px 16px; border-bottom-width: 32px; }
-    .hero { flex-direction: column-reverse; align-items: center; gap: 32px; padding-top: 56px; padding-bottom: 72px; }
-    .hero h1 { font-size: 38px; }
+    nav .in { padding: 12px 16px; }
+    nav .links { gap: 16px; font-size: 13px; }
+    .stats { padding: 0 16px; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .stat { padding: 14px 10px; border-radius: 14px; text-align: center; }
+    .stat .n { font-size: 22px; }
+    .stat .l { font-size: 11px; }
+    footer { padding: 16px 16px 0; }
+    .hero { flex-direction: column-reverse; align-items: flex-start; gap: 32px; padding-top: 40px; padding-bottom: 48px; }
+    .hero h1 { font-size: 42px; letter-spacing: -1.2px; }
     .hero h1 img { width: 40px; height: 40px; }
-    .contact { margin-top: 32px; font-size: 15px; }
-    .photo, .photo img, .photo::after { width: 200px; height: 230px; }
-    .photo { margin-right: 24px; }
-    .photo::after { left: 24px; top: 24px; }
-    .head { margin-bottom: 40px; }
-    .head p { font-size: 17px; }
-    .icons { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .icons img { width: 48px; height: 48px; }
-    .icons span { font-size: 15px; }
-    .stack { margin-top: 40px; gap: 8px; }
-    .pill { padding: 4px 14px; font-size: 13px; }
-    .cards { padding: 0; gap: 32px; }
+    .hero .role-line { font-size: 18px; }
+    .photo { width: 180px; height: 210px; border-radius: 22px; }
+    /* No side gutters on phones, so the chips would only cover the photo or the text — drop them. */
+    .chip { display: none; }
+    .photo-wrap { margin-right: 0; }
+    .marquee { margin-top: 48px; padding: 14px 0; }
+    .marquee span { font-size: 16px; gap: 32px; }
+    .marquee .track { gap: 32px; }
+    .photo img { border-radius: 19px; }
+    .btn { padding: 11px 18px; font-size: 14px; }
+    .head { margin-bottom: 36px; }
+    .head h2 { font-size: 30px; }
+    .head p { font-size: 16px; }
+    .icons { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .icons img { width: 40px; height: 40px; }
+    .icons span { font-size: 13px; }
+    .stack { margin-top: 28px; gap: 8px; }
+    .pill { padding: 4px 12px; font-size: 12px; }
+    .cards { gap: 28px; }
+    .card { border-radius: 20px; }
     .card .body { padding: 28px 20px; }
+    .card h3 { font-size: 20px; line-height: 28px; }
     .card .media { height: 260px; }
     .shots { padding: 24px 16px; gap: 10px; }
-    footer p { font-size: 17px; }
-    footer .big { font-size: 20px; gap: 10px; }
-    footer svg { width: 22px; height: 22px; }
+    .cta { padding: 48px 20px; border-radius: 24px; }
+    .cta h2 { font-size: 30px; }
+    .cta p { font-size: 16px; }
+    .bottom { justify-content: center; text-align: center; }
   }
 </style>
 </head>
 <body>
-<main>
+<div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="#top">raga<span class="grad-text">.</span></a>
+    <div class="links"><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>
+
+<main id="top">
+<div class="grid-bg"></div>
 
 <section class="hero">
   <div>
-    <h1>Hi, I’m Raga <img src="portfolio_assets/wave.png" alt=""></h1>
+    <span class="eyebrow"><span class="dot"></span>Mobile Engineer at PT ITSEC Asia Tbk.</span>
+    <h1>Hi, I’m <span class="grad-text">Raga</span> <img src="portfolio_assets/wave.png" alt=""></h1>
+    <div class="role-line">Android Engineer · Kotlin &amp; Jetpack Compose</div>
     <p class="intro">
       I've been building mobile apps since 2023, including a production Android security app with
       <b>100K+ downloads</b> on Google Play. I ship features in Kotlin and Jetpack Compose on a multi-module,
       Clean Architecture codebase, focusing on feature delivery, performance optimization, and unit testing.
       Software Engineering graduate from Telkom University, also experienced in Flutter.
     </p>
-    <div class="contact">
-      <div><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Jakarta, Indonesia</div>
-      <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><a href="mailto:ragadhityajanatantra@gmail.com">ragadhityajanatantra@gmail.com</a></div>
-      <div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/ragadhitya-janatantra-k" target="_blank" rel="noopener">www.linkedin.com/in/ragadhitya-janatantra-k</a></div>
+    <div class="btns">
+      <a class="btn primary" href="mailto:ragadhityajanatantra@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ragadhitya-janatantra-k" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg>LinkedIn</a>
+      <a class="btn ghost" href="#work">View work</a>
     </div>
+    <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Jakarta, Indonesia</div>
   </div>
-  <div class="photo"><img src="portfolio_assets/photo.png" alt="Ragadhitya Janatantra Koeshutama"></div>
+  <div class="photo-wrap">
+    <div class="photo"><img src="portfolio_assets/photo.png" alt="Ragadhitya Janatantra Koeshutama"></div>
+    <div class="chip k"><img src="portfolio_assets/icon_kotlin.png" alt=""><div><b>Kotlin</b>Primary language</div></div>
+    <div class="chip j"><img src="portfolio_assets/icon_jetpack.png" alt=""><div><b>Compose</b>Modern UI</div></div>
+    <div class="chip d"><span class="grad-text" style="font-size:22px;font-weight:800">100K+</span><div><b>Downloads</b>on Google Play</div></div>
+  </div>
 </section>
 
-<section>
-  <div class="head reveal"><span class="badge">Skills</span><p>The skills, tools and technologies I work with:</p></div>
+<!-- Numbers are restated from the content below (download count, start year, the four work cards), not new claims. -->
+<div class="stats reveal">
+  <div class="stat"><div class="n grad-text">100K+</div><div class="l">downloads on Google Play</div></div>
+  <div class="stat"><div class="n grad-text">2023</div><div class="l">building mobile apps since</div></div>
+  <div class="stat"><div class="n grad-text">4</div><div class="l">apps built</div></div>
+</div>
+
+<!-- Track holds the list twice: the animation slides it by exactly half, so the second copy lands where the first began. -->
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Kotlin</span><span>Jetpack Compose</span><span>Coroutines &amp; Flow</span><span>Hilt</span><span>Ktor</span><span>Clean Architecture</span><span>MVVM</span><span>Firebase</span><span>JUnit · MockK · Turbine</span><span>Flutter</span><span>GitLab CI</span>
+  <span>Kotlin</span><span>Jetpack Compose</span><span>Coroutines &amp; Flow</span><span>Hilt</span><span>Ktor</span><span>Clean Architecture</span><span>MVVM</span><span>Firebase</span><span>JUnit · MockK · Turbine</span><span>Flutter</span><span>GitLab CI</span>
+</div></div>
+
+<section id="skills">
+  <div class="head reveal"><span class="badge">Skills</span><h2>Tools I work with</h2><p>The skills, tools and technologies I use day to day.</p></div>
   <div class="icons reveal">
     <div><img src="portfolio_assets/icon_kotlin.png" alt=""><span>Kotlin</span></div>
     <div><img src="portfolio_assets/icon_jetpack.png" alt=""><span>Jetpack Compose</span></div>
@@ -206,8 +355,8 @@
   </div>
 </section>
 
-<section style="border-bottom:none">
-  <div class="head reveal"><span class="badge">Work</span><p>What I have built, professionally and in projects:</p></div>
+<section id="work">
+  <div class="head reveal"><span class="badge">Work</span><h2>Things I’ve built</h2><p>What I have built, professionally and in projects.</p></div>
   <div class="cards">
 
     <div class="card featured reveal">
@@ -215,6 +364,7 @@
         <img src="portfolio_assets/aman_1.png" alt="IntelliBroń Aman screenshot"><img src="portfolio_assets/aman_2.png" alt="IntelliBroń Aman screenshot"><img src="portfolio_assets/aman_3.png" alt="IntelliBroń Aman screenshot">
       </div>
       <div class="body">
+        <span class="kicker grad-text">Professional · Production</span>
         <h3>IntelliBroń Aman – DNS Security App</h3>
         <div class="role">PT ITSEC Asia Tbk. · Mobile Engineer</div>
         <span class="metric" style="align-self:flex-start">100K+ downloads on Google Play</span>
@@ -228,13 +378,14 @@
           <span class="pill">Kotlin</span><span class="pill">Jetpack Compose</span><span class="pill">Hilt</span><span class="pill">Ktor</span>
           <span class="pill">Coroutines &amp; Flow</span><span class="pill">Clean Architecture</span><span class="pill">Firebase</span>
         </div>
-        <a class="link" href="https://play.google.com/store/apps/details?id=intellibron.internet.aman" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>View on Google Play</a>
+        <a class="btn primary link" href="https://play.google.com/store/apps/details?id=intellibron.internet.aman" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>View on Google Play</a>
       </div>
     </div>
 
     <div class="card reverse reveal">
       <div class="media"><img src="portfolio_assets/mock_mycheva.png" alt="MyCheva app mockup"></div>
       <div class="body">
+        <span class="kicker grad-text">Team project</span>
         <h3>MyCheva – Study Group Management App</h3>
         <div class="role">Chevalier Laboratory · Team project · UI &amp; API integration</div>
         <p>An educational platform with role-based access control (Member, Mentor, Superadmin) featuring a dedicated Android application for study group members.</p>
@@ -248,6 +399,7 @@
     <div class="card reveal">
       <div class="media"><img src="portfolio_assets/mock_lungscare.png" alt="LungsCare app mockup"></div>
       <div class="body">
+        <span class="kicker grad-text">Hackathon</span>
         <h3>LungsCare – Anti-Smoking Support App</h3>
         <div class="role">Mobile Innovation Laboratory hackathon · Team project · UI &amp; API integration</div>
         <p>A mobile application designed to help users quit smoking through behavior tracking, personalized goals, and educational content.</p>
@@ -260,6 +412,7 @@
     <div class="card reverse reveal">
       <div class="media"><img src="portfolio_assets/mock_temanbicara.png" alt="Teman Bicara app mockup"></div>
       <div class="body">
+        <span class="kicker grad-text">Personal project</span>
         <h3>Teman Bicara – Mental Health App</h3>
         <div class="role">Personal team project · UI &amp; API integration</div>
         <p>A mobile application designed to assist individuals with mental health challenges by offering emotional support, professional guidance, and self-tracking tools.</p>
@@ -272,15 +425,24 @@
 
   </div>
 </section>
+</main>
 
-<footer class="reveal">
-  <p>What’s next? Feel free to reach out to me if you're looking for a developer, have a query, or simply want to connect.</p>
-  <a class="big" href="mailto:ragadhityajanatantra@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>ragadhityajanatantra@gmail.com</a>
-  <!-- Phone number intentionally left out of the public web version (scraping/spam); it stays in the PDF. -->
-  <a class="big" href="https://www.linkedin.com/in/ragadhitya-janatantra-k" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg>LinkedIn</a>
+<footer id="contact">
+  <div class="cta reveal">
+    <h2>Let’s build something <span class="grad-text">together</span></h2>
+    <p>What’s next? Feel free to reach out to me if you're looking for a developer, have a query, or simply want to connect.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:ragadhityajanatantra@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>ragadhityajanatantra@gmail.com</a>
+      <!-- Phone number intentionally left out of the public web version (scraping/spam); it stays in the PDF. -->
+      <a class="btn ghost" href="https://www.linkedin.com/in/ragadhitya-janatantra-k" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg>LinkedIn</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 Ragadhitya Janatantra Koeshutama</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
 </footer>
 
-</main>
 <script>
   // Scroll reveal: mark each .reveal element visible the first time ~15% of it enters the viewport, then stop watching it
   // (one-shot, so content doesn't flicker out again when scrolling back up).
