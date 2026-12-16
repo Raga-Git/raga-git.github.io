@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ragadhitya Janatantra Koeshutama · Mobile Engineer</title>
+<meta name="description" content="Android Mobile Engineer (Kotlin, Jetpack Compose). Shipping a production Android security app with 100K+ downloads on Google Play.">
+<meta property="og:title" content="Ragadhitya Janatantra Koeshutama · Mobile Engineer">
+<meta property="og:description" content="Android Mobile Engineer (Kotlin, Jetpack Compose). Production app with 100K+ downloads on Google Play.">
+<meta property="og:type" content="website">
+<link rel="icon" href="portfolio_assets/wave.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // Runs before first paint: flags JS as available so .reveal elements start hidden without a visible flash.
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  /* Web version of the portfolio (GitHub Pages). The PDF source lives in ../Portofolio_Ragadhitya_Janatantra_Koeshutama.html;
+     this copy drops the fixed 1440px width / tall @page print sizing and adds breakpoints so it reads on phones. */
+  :root {
+    --bg: #030712; --footer: #111827; --card: #1f2937; --panel: #374151;
+    --pill: #374151; --text: #f9fafb; --muted: #d1d5db; --soft: #9ca3af;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--muted); }
+  /* Centered max-width container instead of a hard body width, so wide screens get margins and small screens don't scroll sideways. */
+  main { max-width: 1440px; margin: 0 auto; }
+  a { color: inherit; }
+  section { padding: 96px 112px; border-bottom: 1px solid var(--card); }
+
+  /* Hero */
+  .hero { display: flex; justify-content: space-between; gap: 64px; padding-top: 96px; padding-bottom: 120px; }
+  .hero h1 { font-size: 60px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 12px; letter-spacing: -1px; flex-wrap: wrap; }
+  .hero h1 img { width: 60px; height: 60px; }
+  .hero .intro { font-size: 16px; line-height: 24px; max-width: 760px; margin-top: 16px; }
+  .hero .intro b { color: var(--text); font-weight: 600; }
+  .contact { margin-top: 48px; display: grid; gap: 8px; font-size: 16px; }
+  .contact div { display: flex; align-items: center; gap: 12px; overflow-wrap: anywhere; }
+  .contact svg { width: 20px; height: 20px; stroke: var(--soft); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+  .contact a { color: var(--muted); text-decoration: none; }
+  .contact a:hover { color: var(--text); text-decoration: underline; }
+  .photo { position: relative; width: 280px; height: 320px; margin-right: 48px; flex-shrink: 0; }
+  .photo::after { content: ""; position: absolute; left: 40px; top: 40px; width: 280px; height: 320px; background: var(--panel); }
+  .photo img { position: relative; z-index: 1; width: 280px; height: 320px; object-fit: cover; object-position: top; border: 8px solid var(--bg); }
+
+  /* Section headers */
+  .head { text-align: center; margin-bottom: 64px; }
+  .badge { display: inline-block; background: var(--panel); color: var(--muted); font-size: 14px; font-weight: 500; padding: 4px 20px; border-radius: 12px; }
+  .head p { font-size: 20px; margin-top: 16px; }
+
+  /* Skills */
+  .icons { display: grid; grid-template-columns: repeat(9, 1fr); gap: 24px; text-align: center; }
+  .icons img { width: 64px; height: 64px; object-fit: contain; }
+  .icons span { display: block; font-size: 18px; margin-top: 8px; line-height: 24px; }
+  .stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 56px; }
+
+  /* Pills (shared by stack row and cards) */
+  .pill { background: var(--pill); color: var(--muted); font-size: 14px; padding: 4px 20px; border-radius: 12px; }
+
+  /* Work cards */
+  .cards { display: grid; gap: 48px; padding: 0 8px; }
+  .card { display: grid; grid-template-columns: 1fr 1fr; border-radius: 12px; overflow: hidden; background: var(--card); min-height: 530px; }
+  /* min-width:0 stops grid items growing to the images' intrinsic width (that made the screenshots overflow onto the text). */
+  .card .media { background: var(--panel); display: flex; align-items: center; justify-content: center; min-width: 0; position: relative; }
+  /* Absolute fill: a grid row's stretched height isn't "definite" for height:100%, so the mockup left gaps in the panel. */
+  .card .media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .body { min-width: 0; }
+  .card.reverse .media { order: 2; }
+  .card .body { padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+  .card h3 { font-size: 20px; font-weight: 600; color: var(--text); line-height: 28px; }
+  .card .role { font-size: 14px; color: var(--soft); margin-top: 6px; }
+  .card p { font-size: 16px; line-height: 24px; margin-top: 20px; }
+  .card ul { font-size: 16px; line-height: 24px; margin: 12px 0 0 20px; }
+  .card li { margin-bottom: 4px; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .card .link { margin-top: 24px; font-size: 14px; color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; }
+  .card .link:hover { color: var(--text); text-decoration: underline; }
+  .card .link svg { width: 18px; height: 18px; stroke: var(--soft); fill: none; stroke-width: 1.8; }
+  .card.featured { outline: 1px solid #4b5563; }
+  .shots { display: flex; gap: 16px; padding: 40px 32px; }
+  .card .media.shots > img { position: static; flex: 1 1 0; min-width: 0; width: auto; height: auto; max-height: 520px; object-fit: contain; border-radius: 14px; box-shadow: 0 12px 28px rgba(0,0,0,.45); }
+  .metric { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--text); background: #14532d; padding: 4px 14px; border-radius: 12px; }
+
+  /* Footer */
+  footer { background: var(--bg); text-align: center; padding: 120px 112px 120px; border-bottom: 64px solid var(--footer); }
+  footer p { font-size: 20px; line-height: 28px; max-width: 600px; margin: 0 auto 48px; }
+  footer .big { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 36px; font-weight: 600; color: var(--text); margin-top: 12px; letter-spacing: -0.5px; text-decoration: none; overflow-wrap: anywhere; }
+  footer a.big:hover { text-decoration: underline; }
+  footer svg { width: 32px; height: 32px; stroke: var(--muted); fill: none; stroke-width: 1.6; flex-shrink: 0; }
+
+  /* ---------- Animations ---------- */
+  /* Scroll reveal. Gated on html.js (set by the inline script) so content stays visible if JS is off or fails —
+     hiding by default without the gate would leave a blank page in that case. */
+  .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease-out, transform .7s ease-out; }
+  .js .reveal.visible { opacity: 1; transform: none; }
+
+  /* Floating app screenshots, staggered so the three phones don't bob in sync. */
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .card .media.shots > img { animation: float 4s ease-in-out infinite; }
+  .card .media.shots > img:nth-child(2) { animation-delay: -1.3s; }
+  .card .media.shots > img:nth-child(3) { animation-delay: -2.6s; }
+
+  /* Hover lift only on devices with a real pointer: on touch screens :hover "sticks" after a tap.
+     Uses the standalone `translate` property, not `transform`: the reveal rules own `transform` with higher
+     specificity (.js .reveal.visible), so a transform-based hover would be silently overridden. */
+  @media (hover: hover) {
+    .card { transition: translate .3s ease, box-shadow .3s ease; }
+    .js .card.reveal { transition: opacity .7s ease-out, transform .7s ease-out, translate .3s ease, box-shadow .3s ease; }
+    .card:hover { translate: 0 -6px; box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+    .icons img { transition: transform .25s ease; }
+    .icons div:hover img { transform: scale(1.15) translateY(-4px); }
+  }
+
+  /* Respect the OS "reduce motion" setting: show everything immediately, no movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .card .media.shots > img { animation: none; }
+    .card, .js .card.reveal, .icons img { transition: none; }
+    .card:hover { translate: none; }
+    .icons div:hover img { transform: none; }
+  }
+
+  /* Tablet: stack cards, shrink the skill grid. */
+  @media (max-width: 1024px) {
+    section { padding: 72px 40px; }
+    footer { padding: 96px 40px; }
+    .hero { gap: 40px; }
+    .photo { margin-right: 40px; }
+    .icons { grid-template-columns: repeat(5, 1fr); row-gap: 32px; }
+    .card, .card.reverse { grid-template-columns: 1fr; min-height: 0; }
+    /* Cards stack media-on-top for both normal and reversed cards, so the order flip is undone. */
+    .card.reverse .media { order: 0; }
+    /* Once stacked, the absolutely-filled mockups have no row height to fill, so give the panel an explicit one. */
+    .card .media { height: 380px; }
+    .card .media.shots { height: auto; }
+  }
+
+  /* Phone: hero goes vertical, type scales down. */
+  @media (max-width: 640px) {
+    section { padding: 56px 16px; }
+    footer { padding: 72px 16px; border-bottom-width: 32px; }
+    .hero { flex-direction: column-reverse; align-items: center; gap: 32px; padding-top: 56px; padding-bottom: 72px; }
+    .hero h1 { font-size: 38px; }
+    .hero h1 img { width: 40px; height: 40px; }
+    .contact { margin-top: 32px; font-size: 15px; }
+    .photo, .photo img, .photo::after { width: 200px; height: 230px; }
+    .photo { margin-right: 24px; }
+    .photo::after { left: 24px; top: 24px; }
+    .head { margin-bottom: 40px; }
+    .head p { font-size: 17px; }
+    .icons { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .icons img { width: 48px; height: 48px; }
+    .icons span { font-size: 15px; }
+    .stack { margin-top: 40px; gap: 8px; }
+    .pill { padding: 4px 14px; font-size: 13px; }
+    .cards { padding: 0; gap: 32px; }
+    .card .body { padding: 28px 20px; }
+    .card .media { height: 260px; }
+    .shots { padding: 24px 16px; gap: 10px; }
+    footer p { font-size: 17px; }
+    footer .big { font-size: 20px; gap: 10px; }
+    footer svg { width: 22px; height: 22px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero">
+  <div>
+    <h1>Hi, I’m Raga <img src="portfolio_assets/wave.png" alt=""></h1>
+    <p class="intro">
+      I've been building mobile apps since 2023, including a production Android security app with
+      <b>100K+ downloads</b> on Google Play. I ship features in Kotlin and Jetpack Compose on a multi-module,
+      Clean Architecture codebase, focusing on feature delivery, performance optimization, and unit testing.
+      Software Engineering graduate from Telkom University, also experienced in Flutter.
+    </p>
+    <div class="contact">
+      <div><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Jakarta, Indonesia</div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><a href="mailto:ragadhityajanatantra@gmail.com">ragadhityajanatantra@gmail.com</a></div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/ragadhitya-janatantra-k" target="_blank" rel="noopener">www.linkedin.com/in/ragadhitya-janatantra-k</a></div>
+    </div>
+  </div>
+  <div class="photo"><img src="portfolio_assets/photo.png" alt="Ragadhitya Janatantra Koeshutama"></div>
+</section>
+
+<section>
+  <div class="head reveal"><span class="badge">Skills</span><p>The skills, tools and technologies I work with:</p></div>
+  <div class="icons reveal">
+    <div><img src="portfolio_assets/icon_kotlin.png" alt=""><span>Kotlin</span></div>
+    <div><img src="portfolio_assets/icon_jetpack.png" alt=""><span>Jetpack Compose</span></div>
+    <div><img src="portfolio_assets/icon_firebase.png" alt=""><span>Firebase</span></div>
+    <div><img src="portfolio_assets/icon_java.png" alt=""><span>Java</span></div>
+    <div><img src="portfolio_assets/icon_flutter.png" alt=""><span>Flutter</span></div>
+    <div><img src="portfolio_assets/icon_dart.png" alt=""><span>Dart</span></div>
+    <div><img src="portfolio_assets/icon_laravel.png" alt=""><span>Laravel</span></div>
+    <div><img src="portfolio_assets/icon_figma.png" alt=""><span>Figma</span></div>
+    <div><img src="portfolio_assets/icon_git.png" alt=""><span>Git</span></div>
+  </div>
+  <div class="stack reveal">
+    <span class="pill">Coroutines &amp; Flow</span><span class="pill">Hilt</span><span class="pill">Ktor</span>
+    <span class="pill">Clean Architecture</span><span class="pill">MVVM</span><span class="pill">Multi-module Gradle</span>
+    <span class="pill">JUnit</span><span class="pill">MockK</span><span class="pill">Turbine</span><span class="pill">GitLab CI</span>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="head reveal"><span class="badge">Work</span><p>What I have built, professionally and in projects:</p></div>
+  <div class="cards">
+
+    <div class="card featured reveal">
+      <div class="media shots">
+        <img src="portfolio_assets/aman_1.png" alt="IntelliBroń Aman screenshot"><img src="portfolio_assets/aman_2.png" alt="IntelliBroń Aman screenshot"><img src="portfolio_assets/aman_3.png" alt="IntelliBroń Aman screenshot">
+      </div>
+      <div class="body">
+        <h3>IntelliBroń Aman – DNS Security App</h3>
+        <div class="role">PT ITSEC Asia Tbk. · Mobile Engineer</div>
+        <span class="metric" style="align-self:flex-start">100K+ downloads on Google Play</span>
+        <p>Android app that protects users from phishing, malware, and unwanted content through DNS filtering, shipped as consumer, business, and school variants from one shared codebase.</p>
+        <ul>
+          <li>Built the data leak checker, subscription and voucher flow, Google and Microsoft SSO, QR-based linked devices, and multi-tenant B2B branding.</li>
+          <li>Optimized performance with TTL-based caching, pagination, leaner UI state, and Firebase Performance Monitoring.</li>
+          <li>Wrote unit tests (JUnit, MockK, Turbine) alongside every feature.</li>
+        </ul>
+        <div class="tags">
+          <span class="pill">Kotlin</span><span class="pill">Jetpack Compose</span><span class="pill">Hilt</span><span class="pill">Ktor</span>
+          <span class="pill">Coroutines &amp; Flow</span><span class="pill">Clean Architecture</span><span class="pill">Firebase</span>
+        </div>
+        <a class="link" href="https://play.google.com/store/apps/details?id=intellibron.internet.aman" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>View on Google Play</a>
+      </div>
+    </div>
+
+    <div class="card reverse reveal">
+      <div class="media"><img src="portfolio_assets/mock_mycheva.png" alt="MyCheva app mockup"></div>
+      <div class="body">
+        <h3>MyCheva – Study Group Management App</h3>
+        <div class="role">Chevalier Laboratory · Team project · UI &amp; API integration</div>
+        <p>An educational platform with role-based access control (Member, Mentor, Superadmin) featuring a dedicated Android application for study group members.</p>
+        <div class="tags">
+          <span class="pill">Kotlin</span><span class="pill">Jetpack Compose</span><span class="pill">Android SDK</span><span class="pill">MVVM</span>
+          <span class="pill">RESTful APIs</span><span class="pill">Git</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="media"><img src="portfolio_assets/mock_lungscare.png" alt="LungsCare app mockup"></div>
+      <div class="body">
+        <h3>LungsCare – Anti-Smoking Support App</h3>
+        <div class="role">Mobile Innovation Laboratory hackathon · Team project · UI &amp; API integration</div>
+        <p>A mobile application designed to help users quit smoking through behavior tracking, personalized goals, and educational content.</p>
+        <div class="tags">
+          <span class="pill">Flutter</span><span class="pill">Firebase</span><span class="pill">GetX</span><span class="pill">Dart</span><span class="pill">Git</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reverse reveal">
+      <div class="media"><img src="portfolio_assets/mock_temanbicara.png" alt="Teman Bicara app mockup"></div>
+      <div class="body">
+        <h3>Teman Bicara – Mental Health App</h3>
+        <div class="role">Personal team project · UI &amp; API integration</div>
+        <p>A mobile application designed to assist individuals with mental health challenges by offering emotional support, professional guidance, and self-tracking tools.</p>
+        <div class="tags">
+          <span class="pill">Flutter</span><span class="pill">Firebase</span><span class="pill">AI Chatbot</span><span class="pill">Laravel</span>
+          <span class="pill">RESTful APIs</span><span class="pill">GetX</span><span class="pill">Git</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="reveal">
+  <p>What’s next? Feel free to reach out to me if you're looking for a developer, have a query, or simply want to connect.</p>
+  <a class="big" href="mailto:ragadhityajanatantra@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>ragadhityajanatantra@gmail.com</a>
+  <!-- Phone number intentionally left out of the public web version (scraping/spam); it stays in the PDF. -->
+  <a class="big" href="https://www.linkedin.com/in/ragadhitya-janatantra-k" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg>LinkedIn</a>
+</footer>
+
+</main>
+<script>
+  // Scroll reveal: mark each .reveal element visible the first time ~15% of it enters the viewport, then stop watching it
+  // (one-shot, so content doesn't flicker out again when scrolling back up).
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    // Old browsers without IntersectionObserver: just show everything rather than leave it hidden.
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
